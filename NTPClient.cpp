@@ -278,16 +278,32 @@ void NTPClient::setTimeOffset(int timeOffset) {
   this->_timeOffset = timeOffset;
 }
 
+int NTPClient::getTimeOffset(){
+  return this->_timeOffset;
+}
+
 void NTPClient::setUpdateInterval(unsigned long updateInterval) {
   this->_updateInterval = updateInterval;
+}
+
+unsigned long NTPClient::getUpdateinterval(){
+  return this->_updateInterval;
 }
 
 void NTPClient::setDateLanguage(const String &dateLanguage) {
   this->_dateLanguage = dateLanguage;
 }
 
+const String NTPClient::getDateLanguage(){
+  return this->_dateLanguage;
+}
+
 void NTPClient::setPoolServerName(const char* poolServerName) {
   this->_poolServerName = poolServerName;
+}
+
+const char* NTPClient::getPoolServerName(){
+  return this->_poolServerName;
 }
 
 void NTPClient::sendNTPPacket() {
