@@ -124,7 +124,12 @@ class NTPClient {
     /**
      * Changes the time offset. Useful for changing timezones dynamically
      */
-    void setTimeOffset(int timeOffset);
+    void setTimeOffset(long timeOffset);
+
+    /**
+     * @return timeofset in milli seconds
+     */
+    long getTimeOffset() const;
 
     /**
      * Set the update interval to another frequency. E.g. useful when the
@@ -151,11 +156,10 @@ class NTPClient {
     String getFormattedDateTime(const String &format);
 
     /**
-    * Set language for displaying date. Available languages are 'pt', 'es' and 'en' (default)
+    * Set language for displaying date. Available languages are 'de' and 'en' (default)
     * @param dateLanguage
     */
     void setDateLanguage(const String &dateLanguage);
-
     /**
      * @return time in seconds since Jan. 1, 1970
      */
