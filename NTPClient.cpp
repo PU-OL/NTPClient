@@ -274,7 +274,7 @@ void NTPClient::end() {
   this->_udpSetup = false;
 }
 
-void NTPClient::setTimeOffset(long timeOffset) {
+void NTPClient::setTimeOffset(int timeOffset) {
   this->_timeOffset = timeOffset;
 }
 

@@ -124,12 +124,12 @@ class NTPClient {
     /**
      * Changes the time offset. Useful for changing timezones dynamically
      */
-    void setTimeOffset(long timeOffset);
+    void setTimeOffset(int timeOffset);
 
     /**
      * @return timeofset in milli seconds
      */
-    long getTimeOffset() const;
+    int getTimeOffset() const;
 
     /**
      * Set the update interval to another frequency. E.g. useful when the
