@@ -24,5 +24,10 @@ getSeconds	KEYWORD2
 getFormattedDateTime	KEYWORD2
 getEpochTime	KEYWORD2
 setTimeOffset	KEYWORD2
+getTimeOffset   KEYWORD2
 setUpdateInterval	KEYWORD2
+getUpdateInterval	KEYWORD2
 setPoolServerName	KEYWORD2
+getPoolServerName	KEYWORD2
+setDateLanguage  KEYWORD2
+getDateLanguage KEYWORD2

@@ -76,6 +76,22 @@ class NTPClient {
      */
     void setPoolServerName(const char* poolServerName);
 
+    /**
+     * @return pool servername
+     */
+    char* getPoolServerName();
+
+    /**
+    * Set language for displaying date. Available languages are 'de' and 'en' (default)
+    * @param dateLanguage
+    */
+    void setDateLanguage(const String &dateLanguage);
+
+    /**
+     * @return Date Langueage e.g. 'en'
+     */
+    String getDateLanguage();
+
      /**
      * Set random local port
      */
@@ -123,19 +139,25 @@ class NTPClient {
 
     /**
      * Changes the time offset. Useful for changing timezones dynamically
+     * @param timeoffset in milliseconds
      */
     void setTimeOffset(int timeOffset);
 
     /**
      * @return timeofset in milli seconds
      */
-    int getTimeOffset() const;
+    int getTimeOffset();
 
     /**
      * Set the update interval to another frequency. E.g. useful when the
      * timeOffset should not be set in the constructor
      */
     void setUpdateInterval(unsigned long updateInterval);
+
+    /**
+     * @return retruns update interval
+     */
+    long getUpdateInterval();
 
     /**
     * @return Date Time string formatted. The available format codes are:
@@ -155,11 +177,6 @@ class NTPClient {
     */
     String getFormattedDateTime(const String &format);
 
-    /**
-    * Set language for displaying date. Available languages are 'de' and 'en' (default)
-    * @param dateLanguage
-    */
-    void setDateLanguage(const String &dateLanguage);
     /**
      * @return time in seconds since Jan. 1, 1970
      */
