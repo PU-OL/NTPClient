@@ -79,7 +79,7 @@ class NTPClient {
     /**
      * @return pool servername
      */
-    char* getPoolServerName();
+    const char* getPoolServerName() const;
 
     /**
     * Set language for displaying date. Available languages are 'de' and 'en' (default)
@@ -89,8 +89,9 @@ class NTPClient {
 
     /**
      * @return Date Langueage e.g. 'en'
+     * Kann nicht passen da als char* gespeichert
      */
-    String getDateLanguage();
+    String getDateLanguage() const;
 
      /**
      * Set random local port
@@ -146,7 +147,7 @@ class NTPClient {
     /**
      * @return timeofset in milli seconds
      */
-    int getTimeOffset();
+    int getTimeOffset() const;
 
     /**
      * Set the update interval to another frequency. E.g. useful when the
@@ -157,7 +158,7 @@ class NTPClient {
     /**
      * @return retruns update interval
      */
-    long getUpdateInterval();
+    unsigned long getUpdateInterval() const;
 
     /**
     * @return Date Time string formatted. The available format codes are:

@@ -1,3 +1,4 @@
+
 /**
  * The MIT License (MIT)
  * Copyright (c) 2015 by Fabrice Weinberg
@@ -268,17 +269,11 @@ String NTPClient::getFormattedDateTime(const String& format) {
   return result;
 }
 
-void NTPClient::end() {
-  this->_udp->stop();
-
-  this->_udpSetup = false;
-}
-
 void NTPClient::setTimeOffset(int timeOffset) {
   this->_timeOffset = timeOffset;
 }
 
-int NTPClient::getTimeOffset(){
+int NTPClient::getTimeOffset() const{
   return this->_timeOffset;
 }
 
@@ -286,7 +281,7 @@ void NTPClient::setUpdateInterval(unsigned long updateInterval) {
   this->_updateInterval = updateInterval;
 }
 
-unsigned long NTPClient::getUpdateinterval(){
+unsigned long NTPClient::getUpdateInterval() const{
   return this->_updateInterval;
 }
 
@@ -294,7 +289,7 @@ void NTPClient::setDateLanguage(const String &dateLanguage) {
   this->_dateLanguage = dateLanguage;
 }
 
-const String NTPClient::getDateLanguage(){
+String NTPClient::getDateLanguage() const{
   return this->_dateLanguage;
 }
 
@@ -302,8 +297,14 @@ void NTPClient::setPoolServerName(const char* poolServerName) {
   this->_poolServerName = poolServerName;
 }
 
-const char* NTPClient::getPoolServerName(){
+const char* NTPClient::getPoolServerName() const{
   return this->_poolServerName;
+}
+
+void NTPClient::end() {
+  this->_udp->stop();
+
+  this->_udpSetup = false;
 }
 
 void NTPClient::sendNTPPacket() {
